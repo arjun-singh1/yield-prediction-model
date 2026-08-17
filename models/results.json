@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Linear Regression",
+    "rmse": 10.6124,
+    "mae": 7.0371,
+    "r2": 0.6498
+  },
+  {
+    "name": "Random Forest",
+    "rmse": 4.2136,
+    "mae": 1.2039,
+    "r2": 0.9448
+  },
+  {
+    "name": "XGBoost",
+    "rmse": 2.6373,
+    "mae": 1.1111,
+    "r2": 0.9784
+  }
+]
