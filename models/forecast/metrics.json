@@ -1,0 +1,15 @@
+{
+  "winner": "xgboost",
+  "cv_mae": {
+    "median": 82.63456874381963,
+    "ridge": 63.285413027276185,
+    "forest": 13.329939366559046,
+    "xgboost": 12.197668948186148
+  },
+  "train_rows": 17510,
+  "test_rows": 2179,
+  "mae": 11.715656995149416,
+  "rmse": 155.30123543991928,
+  "r2": 0.9665331173943146,
+  "note": "Local experiment; random forest reduced to 30 trees, depth 12. Full per-crop report retained separately."
+}
