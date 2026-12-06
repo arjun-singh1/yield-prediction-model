@@ -46,7 +46,7 @@ def main():
         ("num", Pipeline([("fill", SimpleImputer(strategy="median")),
                           ("scale", StandardScaler())]), NUM)])
     candidates = {"median": DummyRegressor(strategy="median"), "ridge": Ridge(),
-                  "forest": RandomForestRegressor(n_estimators=200, random_state=42, n_jobs=-1),
+                  "forest": RandomForestRegressor(n_estimators=30, max_depth=12, random_state=42, n_jobs=1),
                   "xgboost": XGBRegressor(n_estimators=200, max_depth=4, random_state=42, n_jobs=2)}
     scores = {}
     for name, model in candidates.items():
