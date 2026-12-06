@@ -1,4 +1,4 @@
-# 🌾 Crop Yield Prediction for Indian States
+# Crop Yield Prediction for Indian States
 
 ## Problem Statement
 
