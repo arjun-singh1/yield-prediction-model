@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-Predicting crop yield is critical for food security planning, agricultural policy, and helping farmers make informed decisions about what to grow and where. India, with its diverse geography and climate, faces significant variability in crop production across states and seasons. This project builds a machine learning model that predicts crop yield using historical data from 1997 to 2020, covering factors like rainfall, fertilizer usage, pesticide application, and cultivated area. The goal is to demonstrate how data-driven approaches can support agricultural decision-making at the state level.
+This project compares regression models for estimating crop yield across Indian states using agricultural records from 1997 to 2020. It examines rainfall, cultivated area, fertiliser and pesticide usage, and crop-specific yield patterns. The current experiment includes observed production, so its results describe retrospective estimation rather than pre-harvest forecasting.
 
 ## Dataset
 
@@ -41,14 +41,14 @@ Three models were compared using a **chronological train/test split** (train: 19
 | Random Forest | 4.2136 | 1.2039 | 0.9448 |
 | **XGBoost (best)** | **2.6373** | **1.1111** | **0.9784** |
 
-The XGBoost model explains **97.8% of the variance** in crop yield on the held-out test set (2018–2020), with a mean absolute error of just 1.11 yield units.
+The reported XGBoost result is R² = 0.9784 and MAE = 1.1111 on the 2018–2020 test set. These scores include observed Production, which is directly related to the target (Yield ≈ Production / Area). They should not be interpreted as evidence of forecasting accuracy. A leakage-free experiment is needed.
 
 ### Key EDA Visualizations
 
 #### Yield Trends by Crop (1997–2020)
 ![Yield trends showing upward trajectory for most crops](notebooks/figures/yield_trends_by_crop.png)
 
-Most crops show a clear upward trend in yield over time, reflecting improved agricultural practices, better seed varieties, and increased input usage. Rice and Sugarcane show particularly steady growth.
+Most crops show an upward trend in yield over time. The dataset alone does not establish the causes of this trend. Rice and Sugarcane show particularly steady growth.
 
 #### Correlation Heatmap
 ![Correlation matrix of numeric features](notebooks/figures/correlation_heatmap.png)
@@ -118,8 +118,8 @@ crop-yield-prediction/
 
 ```bash
 # Clone the repository
-git clone <repo-url>
-cd crop-yield-prediction
+git clone https://github.com/arjun-singh1/yield-prediction-model.git
+cd yield-prediction-model
 
 # Install dependencies
 pip install -r requirements.txt
@@ -134,7 +134,7 @@ streamlit run app/app.py
 ```
 
 ### Reproducing Results
-The pipeline is fully deterministic (random_state=42 throughout). Running the three scripts in order will reproduce the exact same model and metrics.
+The pipeline uses random_state=42. Run the scripts in order with the documented dependencies; results may vary across environments.
 
 ## Limitations
 
@@ -142,7 +142,7 @@ The pipeline is fully deterministic (random_state=42 throughout). Running the th
 
 2. **No satellite/remote sensing data**: Modern yield prediction systems incorporate NDVI (Normalized Difference Vegetation Index) from satellite imagery. A v2 could integrate NDVI data from Google Earth Engine or Sentinel-2 to capture crop health signals.
 
-3. **Production as a feature**: Including `Production` as a predictor is somewhat circular since Yield ≈ Production / Area. However, it's kept because (a) the dataset provides it, and (b) the model still performs well on the test set where Production is observed, not predicted. In a true forecasting scenario, Production would not be available at prediction time.
+3. **Production as a feature**: Including `Production` introduces target leakage for a forecasting task because Yield ≈ Production / Area. The reported results are retrospective; a forecasting model must exclude Production and other inputs unavailable at prediction time.
 
 4. **Limited temporal features**: The model uses Crop_Year as a feature but doesn't model seasonality, climate trends, or policy changes (e.g., subsidy programs) that could affect yield over time.
 
